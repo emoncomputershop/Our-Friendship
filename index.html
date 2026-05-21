@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Friendship - More Than Friends, We Are Family</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-cursive {
+            font-family: 'Caveat', cursive;
+        }
+        /* Stylish Bangla Title Font */
+        .font-bangla-stylish {
+            font-family: 'Galada', 'Hind Siliguri', sans-serif;
+        }
+        /* Custom Smooth Transition */
+        .smooth-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Swiper Custom Pagination */
+        .swiper-pagination-bullet-active {
+            background: #2563eb !important;
+            width: 24px !important;
+            border-radius: 4px !important;
+        }
+        /* Glassmorphism Utility classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .glass-card-dark {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.4s ease-in-out, background 0.3s ease;
+        }
+        /* Class to hide nav on scroll down */
+        .nav-hidden {
+            transform: translateY(-100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-blue-100/50 to-pink-100/40 text-gray-800 antialiased overflow-x-hidden min-h-screen">
+
+    <header id="smart-nav" class="glass-nav fixed top-0 left-0 w-full z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2 group cursor-pointer">
+                <div class="text-blue-500 text-3xl animate-pulse"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <span class="text-xl font-bold text-slate-800">Our <span class="text-blue-600 group-hover:text-blue-700 smooth-transition">Friendship</span></span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#" class="text-blue-600 border-b-2 border-blue-600 pb-1">Home</a>
+                <a href="#story" class="hover:text-blue-600 smooth-transition">Our Story</a>
+                <a href="#squad" class="hover:text-blue-600 smooth-transition">Squad</a>
+                <a href="#gallery" class="hover:text-blue-600 smooth-transition">Gallery</a>
+                <a href="#videos" class="hover:text-blue-600 smooth-transition">Videos</a>
+                <a href="#contact" class="hover:text-blue-600 smooth-transition">Contacts</a>
+            </nav>
+
+            <div class="hidden sm:block">
+                <button class="bg-slate-900/80 backdrop-blur-sm text-white px-5 py-2.5 rounded-xl hover:bg-blue-600 smooth-transition flex items-center space-x-2 text-sm font-medium shadow-md hover:shadow-lg transform hover:-translate-y-0.5 border border-white/10">
+                    <span>Memories</span> <i class="fa-regular fa-heart text-pink-500"></i>
+                </button>
+            </div>
+
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" class="text-gray-700 hover:text-blue-600 focus:outline-none text-2xl p-2 smooth-transition">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white/75 backdrop-blur-xl border-b border-white/30 shadow-xl transition-all duration-300 ease-in-out">
+            <div class="px-4 pt-4 pb-6 space-y-3 font-medium flex flex-col text-center">
+                <a href="#" class="mobile-link text-blue-600 py-2 bg-blue-50/50 rounded-lg">Home</a>
+                <a href="#story" class="mobile-link hover:text-blue-600 py-2 hover:bg-white/50 rounded-lg smooth-transition">Our Story</a>
+                <a href="#squad" class="mobile-link hover:text-blue-600 py-2 hover:bg-white/50 rounded-lg smooth-transition">Squad</a>
+                <a href="#gallery" class="mobile-link hover:text-blue-600 py-2 hover:bg-white/50 rounded-lg smooth-transition">Gallery</a>
+                <a href="#videos" class="mobile-link hover:text-blue-600 py-2 hover:bg-white/50 rounded-lg smooth-transition">Videos</a>
+                <a href="#contact" class="mobile-link hover:text-blue-600 py-2 hover:bg-white/50 rounded-lg smooth-transition">Contacts</a>
+                <button class="w-full bg-slate-900/80 backdrop-blur-sm text-white py-3 rounded-xl mt-2 font-medium flex items-center justify-center space-x-2 text-sm border border-white/10">
+                    <span>Memories</span> <i class="fa-regular fa-heart text-pink-500"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-cover bg-center h-[550px] md:h-[600px] flex items-center overflow-hidden pt-20" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('Gallary/our_memories.jpg');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white relative z-10">
+            <div class="max-w-2xl text-center md:text-left mx-auto md:mx-0" data-aos="fade-right" data-aos-duration="1200">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight drop-shadow-md">
+                    More Than Friends,<br>We Are <span class="text-blue-400 font-cursive text-5xl sm:text-6xl md:text-7xl underline decoration-2 animate-pulse">Family.</span> ♡
+                </h1>
+                <p class="mt-4 text-base sm:text-lg text-gray-200 drop-shadow">
+                    Different personalities, one bond.<br>Countless memories, a lifetime connection.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row justify-center md:justify-start gap-4 px-4 sm:px-0">
+                    <a href="#story" class="bg-blue-600/80 backdrop-blur-sm hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium smooth-transition shadow-lg hover:shadow-blue-500/30 border border-blue-400/30 transform hover:-translate-y-1 text-center w-full sm:w-auto">Our Story</a>
+                    <a href="#slideshow" class="border border-white/40 backdrop-blur-md hover:bg-white hover:text-gray-900 text-white px-6 py-3 rounded-xl font-medium smooth-transition transform hover:-translate-y-1 text-center w-full sm:w-auto">Explore Memories</a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 w-full overflow-hidden leading-none z-10">
+            <svg class="relative block w-full h-[30px] md:h-[50px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" preserveAspectRatio="none">
+                <path d="M0,0V120H1200V0C1106.33,83.33,969.67,125,790,125S394.33,83.33,0,0Z" class="fill-slate-100/40"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section id="story" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-4 flex justify-center" data-aos="fade-right" data-aos-duration="1000">
+                <div class="glass-card p-4 shadow-2xl rounded-2xl transform -rotate-3 hover:rotate-0 smooth-transition cursor-pointer group">
+                    <div class="overflow-hidden rounded-xl">
+                        <img src="Gallary/our_memories.jpg" alt="Squad" class="w-full h-64 object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <p class="font-cursive text-center text-2xl text-gray-700 mt-4 group-hover:text-blue-600 smooth-transition">Our Memories</p>
+                </div>
+            </div>
+            <div class="lg:col-span-5 text-center lg:text-left" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <span class="text-xs font-bold tracking-widest text-blue-600 uppercase bg-blue-50/60 backdrop-blur-sm px-3 py-1 rounded-full border border-blue-200/40">Our Story</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3 mb-5 font-bangla-stylish">আমাদের গল্প</h2>
+                <div class="text-gray-700 leading-relaxed space-y-4 text-sm md:text-base text-justify font-medium">
+                    <p>গল্পটা শুরু হয়েছিল একদম সাধারণভাবেই — একটি computer course থেকে। ২০২৫ সালের জানুয়ারির শুরুর দিকে আমরা সবাই প্রথম একত্রিত হই সেই কোর্সে।</p>
+                    <p>শুরুর দিনগুলোতে সবাই ছিলাম একদম চুপচাপ। ক্লাসে এসে কম্পিউটার প্র্যাক্টিস করতাম, তারপর যার যার মতো চলে যেতাম। কারো সাথে কারোর তেমন কথা হতো না। কিন্তু ধীরে ধীরে পরিচয় বাড়তে লাগল।</p>
+                    <p>প্রথমে প্রতিকশার সাথে আমার ফেসবুকে বন্ধুত্ব হয়। তারপর আমি আর প্রতিকশা মিলে একটা ফান গ্রুপ খুলে বাকিদের এড করতে শুরু করি। সেখান থেকেই আস্তে আস্তে সবার সাথে গভীর পরিচয় আর বন্ধুত্ব তৈরি হয়। গ্রুপ চ্যাটে চলত হাসি-ঠাট্টা, ট্রল, মজা আর অফুরন্ত আড্ডা।</p>
+                    <p>তারপর একদিন আমরা সবাই প্রথমবারের মতো একসাথে ঘুরতে বের হই। সেই দিনটা ছিল সত্যিই অসাধারণ। অনেক হাসি, আনন্দ, দুষ্টুমি আর হৈচৈয়ে দিনটি হয়ে উঠেছিল স্মৃতিময়। তারপর একের পর এক ট্যুর, আড্ডা আর কাটানো মুহূর্ত আমাদের বন্ধুত্বকে আরও গভীর করে তোলে। প্রতিটি দিন ছিলো আলাদা, প্রতিটি স্মৃতি ছিলো বিশেষ।</p>
+                    <p>তারপর দেখতে দেখতে আমাদের কোর্সের শেষ সময় চলে আসে। বিদায় অনুষ্ঠানে আমরা সবাই অনেক আনন্দ করি। অনুষ্ঠান শেষে আবারও সবাই একসাথে ঘুরতে বের হই। হয়তো সেটাই ছিল আমাদের সবার একসাথে কাটানো শেষ বড় মুহূর্ত।</p>
+                    <p>কোর্স শেষ হয়ে গেছে। এখন সবাই নিজের নিজের জীবন নিয়ে ব্যস্ত। আগের মতো প্রতিদিন দেখা হয় না, একসাথে আড্ডাও খুব কম হয়। তবুও একটা জিনিস এখনো আগের মতোই আছে — আমাদের বন্ধুত্ব। সময় বদলাবে, জীবন বদলাবে, কিন্তু আমাদের এই স্মৃতিগুলো আর বন্ধুত্ব কখনো শেষ হবে না।</p>
+                    <p class="font-cursive text-right text-xl text-blue-600 font-bold mt-2">— ইমন</p>
+                </div>
+            </div>
+            <div class="lg:col-span-3 space-y-6 border-l-2 border-blue-200/60 pl-6 mx-auto lg:mx-0 max-w-sm lg:max-w-none text-left" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="400">
+                <div class="flex items-start space-x-4 group cursor-pointer glass-card p-3 rounded-xl hover:bg-white/60 smooth-transition shadow-sm">
+                    <div class="text-blue-600 mt-1 bg-blue-50/80 p-2 rounded-lg group-hover:bg-blue-600 group-hover:text-white smooth-transition"><i class="fa-regular fa-calendar-days text-lg"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-gray-900 text-sm group-hover:text-blue-600 smooth-transition">First Met</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">January 2025 – A computer course</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4 group cursor-pointer glass-card p-3 rounded-xl hover:bg-white/60 smooth-transition shadow-sm">
+                    <div class="text-blue-600 mt-1 bg-blue-50/80 p-2 rounded-lg group-hover:bg-blue-600 group-hover:text-white smooth-transition"><i class="fa-solid fa-user-group text-lg"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-gray-900 text-sm group-hover:text-blue-600 smooth-transition">Strangers to Friends</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Started with a Facebook friendship</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4 group cursor-pointer glass-card p-3 rounded-xl hover:bg-white/60 smooth-transition shadow-sm">
+                    <div class="text-blue-600 mt-1 bg-blue-50/80 p-2 rounded-lg group-hover:bg-blue-600 group-hover:text-white smooth-transition"><i class="fa-solid fa-compass text-lg"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-gray-900 text-sm group-hover:text-blue-600 smooth-transition">Adventures Together</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Tours, Adda, Laughter & Memories</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="squad" class="py-16 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span class="text-gray-400 text-sm flex items-center justify-center space-x-3">
+                    <span class="text-blue-500 text-lg">✧</span> 
+                    <span class="tracking-widest uppercase font-bold text-gray-700 border-b-2 border-blue-500 pb-1">Meet Our Boys Squad</span> 
+                    <span class="text-blue-500 text-lg">✧</span>
+                </span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 xl:gap-8">
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-blue-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Emon.jpg" alt="Emon" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-blue-600 smooth-transition">Emon</h3>
+                            <p class="text-xl text-blue-600 font-bangla-stylish mt-2 tracking-wide">সেটাভাঙ্গা দাদা</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">সবসময় ফানি মুডে থাকে আর সবাইকে হাসাতে ভালোবাসে। আড্ডা জমিয়ে রাখা যেন তার জন্মগত প্রতিভা! সবাই মিলে তাকে পচালেও, সে আবার সেটাকেই মজায় পরিণত করে ফেলে। ইমনের লাইফের সারমর্ম এক লাইনে বললে — “চোরে চুরি করে,আচোরায় পড়ে মরে!” বন্ধুদের মাঝে সে একদম এন্টারটেইনমেন্ট প্যাকেজ। যেখানে ইমন আছে, সেখানে হাসি-ঠাট্টার অভাব নেই।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-blue-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Kawsar.jpg" alt="Kawsar" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-blue-600 smooth-transition">Kawsar</h3>
+                            <p class="text-xl text-blue-600 font-bangla-stylish mt-2 tracking-wide">শান্তনার জামাই</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">ফানি, আড্ডাবাজ আর একদম ভাইবওয়ালা মানুষ। বন্ধুদের নিয়ে মজা করতে সে ভীষণ ভালোবাসে। ইমনের সাথে জুটি বাঁধলে পুরো group একদম কন্ট্রোলের বাইরে চলে যায়। তবে বন্ধু মহলে তার আসল পরিচয় একটাই — “শান্তনার জামাই!” এই নাম শুনলে সে যতই লজ্জা পাক না কেন, বাকিরা কিন্তু মজা নিতে একটুও ভুলে না।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-blue-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Jubayer.jpg" alt="Jubayer" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-blue-600 smooth-transition">Jubayer</h3>
+                            <p class="text-xl text-blue-600 font-bangla-stylish mt-2 tracking-wide">সিগমার বোন জামাই</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">ভন্ডামিতে এক্সপার্ট লেভেলের খেলোয়াড়! কথা দিয়ে কথা না রাখা তার পুরোনো অভ্যাস। ট্যুরের আগের রাত পর্যন্ত সে সবচেয়ে বেশি এক্সাইটেড থাকবে, কিন্তু ট্যুরের দিন? মানুষ উধাও! তার উপর সিগমার বোনকে দেখে এমন ক্রাশ খেল যে এখন পুরো গ্রুপ তাকে “সিগমার বোন জামাই” নামেই ডাকে।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-blue-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Shakib.jpg" alt="Shakib" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-blue-600 smooth-transition">Shakib</h3>
+                            <p class="text-xl text-blue-600 font-bangla-stylish mt-2 tracking-wide">ছ্যাকাক্ষোর প্রেমিক</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">ভদ্র, শান্ত, দায়িত্ববান আর ভালো মনের একজন মানুষ। সবার সাথে সুন্দরভাবে মিশে চলে এবং ঝামেলা এড়িয়ে চলতেই বেশি পছন্দ করে। তবে “রোকেয়া” নামের এক রহস্যময়ী নারীর কারণে তার প্রেমজীবনের ইতিহাস হয়ে গেছে একটু ট্র্যাজিক। তার হাসির আড়ালে লুকিয়ে আছে এক গভীর প্রেমকাহিনি।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-blue-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Minhaz.jpg" alt="Minhaz" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-blue-600 smooth-transition">Minhaz</h3>
+                            <p class="text-xl text-blue-600 font-bangla-stylish mt-2 tracking-wide">বড় ভাই</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">সেভেজ লেভেলের মানুষ! অন্যকে পচানোর ক্ষেত্রে তার জুড়ি মেলা ভার। বাইরে থেকে ভদ্রলোক মনে হলেও, কথার খোঁচা মারতে সে একদম ওস্তাদ। প্রতিকশা তাকে মনে-প্রাণে ভালোবাসলেও ভাইয়া এখনো অধরা নায়ক হয়েই রয়ে গেছে। বন্ধু মহলে সে একদিকে ভয়ংকর ট্রল মাস্টার, অন্যদিকে নির্ভরতার আরেক নাম।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span class="text-pink-400 text-sm flex items-center justify-center space-x-3">
+                    <span class="text-pink-500 text-lg">✧</span> 
+                    <span class="tracking-widest uppercase font-bold text-pink-600 border-b-2 border-pink-500 pb-1">Meet Our Girls Squad</span> 
+                    <span class="text-pink-500 text-lg">✧</span>
+                </span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 xl:gap-8">
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-pink-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Pratiksha.jpg" alt="Pratiksha" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-pink-600 smooth-transition">Pratiksha</h3>
+                            <p class="text-xl text-pink-600 font-bangla-stylish mt-2 tracking-wide">৬৪ জেলার বউ</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">প্রেম-পীরিতির ব্যাপারে সে পুরো প্রো লেভেলের মানুষ। দুই দিন পর পর বিএফ বদলানো যেন তার নেশা! তবে মেয়েটা ভীষণ ফানি, সহজ-সরল আর প্রাণবন্ত। বোল্ড জোক্স করলেও সহজে কিছু মনে করে না। আড্ডার ভাইব বাড়ানোর জন্য সে একাই যথেষ্ট।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-pink-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Sigma.jpg" alt="Sigma" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-pink-600 smooth-transition">Sigma</h3>
+                            <p class="text-xl text-pink-600 font-bangla-stylish mt-2 tracking-wide">ভদ্র শয়তান</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">ডাবল মিনিং জোক্স বুঝতে ওস্তাদ। মানুষের লেবাস, স্টাইল আর আচরণের উপর তার বিশেষ নজর থাকে। মানুষকে পচাতে ভালোবাসে, তবে সবকিছুই করে একদম ভদ্রভাবে। গোপনে প্রেম করলেও সেই খবর পৃথিবীর কেউ জানে না।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-pink-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Liya.jpg" alt="Liya" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-pink-600 smooth-transition">Liya</h3>
+                            <p class="text-xl text-pink-600 font-bangla-stylish mt-2 tracking-wide">সুন্দরী স্বাস্থ্য মন্ত্রী</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">বোল্ড জোক্স শুনলে দ্রুত বিরক্ত হয়ে যায়। বয়স বাড়লেও এখনো বিয়ের নাম-গন্ধ নেই। তবে মনে মনে কাউছারকে একটু আলাদাভাবে পছন্দ করে — যদিও সেটা প্রকাশ্যে কখনো স্বীকার করবে না। বন্ধুদের মাঝে তার উপস্থিতি মানেই অন্যরকম এলিগেন্ট ভাইব।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-pink-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Lamia.jpg" alt="Lamia" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-pink-600 smooth-transition">Lamia</h3>
+                            <p class="text-xl text-pink-600 font-bangla-stylish mt-2 tracking-wide">বিবাহিত নারী</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">ঘুরতে খুব ভালোবাসে, কিন্তু দুর্ভাগ্যবশত বাড়ি থেকে সহজে বের হতে পারে না। ট্যুরের প্ল্যান করবে, সবাইকে এক্সাইটেড করবে, তারপর শেষ মুহূর্তে — গায়েব! আর জোক্স করলে অনেক সময় বুঝতেই পারে না আসলে কী বলা হলো।</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border-b-4 border-pink-500 flex flex-col transform hover:-translate-y-1 smooth-transition group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative bg-gray-200/50">
+                        <img src="profile/Shantona.jpg" alt="Shantona" class="w-full h-full object-cover group-hover:scale-105 smooth-transition">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-2xl text-slate-800 group-hover:text-pink-600 smooth-transition">Shantona</h3>
+                            <p class="text-xl text-pink-600 font-bangla-stylish mt-2 tracking-wide">কাউছারের বউ</p>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-3">মনে মনে কাউছারকে খুব পছন্দ করে, কিন্তু মুখ ফুটে কিছু বলতে পারে না। তাই বন্ধু মহলই দায়িত্ব নিয়ে তাকে “কাউছারের বউ” উপাধি দিয়ে দিয়েছে। শান্ত স্বভাবের হলেও কাছের মানুষদের সাথে খুব মিশুক আর মিষ্টি ব্যবহার করে। তার হাসির মাঝেই লুকিয়ে থাকে আলাদা এক সরলতা।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="slideshow" class="py-16 md:py-20 bg-slate-950 text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10" data-aos="zoom-in">
+                <span class="text-gray-400 text-sm flex items-center justify-center space-x-2">
+                    <span class="text-blue-500">— ✧ —</span> <span class="tracking-widest uppercase font-bold text-gray-300">Memories In Motion</span> <span class="text-blue-500">— ✧ —</span>
+                </span>
+            </div>
+            
+            <div class="swiper mySwiper rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide relative h-[300px] sm:h-[400px] md:h-[480px]">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt="Slide 1">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end p-6 md:p-8">
+                            <div>
+                                <h4 class="text-xl md:text-2xl font-bold text-blue-400 font-cursive">Fun Times Together</h4>
+                                <p class="text-xs md:text-sm text-gray-300 mt-1">Every laugh shared strengthens our family bond.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide relative h-[300px] sm:h-[400px] md:h-[480px]">
+                        <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt="Slide 2">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end p-6 md:p-8">
+                            <div>
+                                <h4 class="text-xl md:text-2xl font-bold text-pink-400 font-cursive">The Gossip Girls</h4>
+                                <p class="text-xs md:text-sm text-gray-300 mt-1">Secret talks, loud jokes, and happy faces.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next text-white hover:text-blue-400 smooth-transition hidden sm:flex"></div>
+                <div class="swiper-button-prev text-white hover:text-blue-400 smooth-transition hidden sm:flex"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-16 md:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-gray-400 text-sm flex items-center justify-center space-x-2">
+                    <span>— ✧ —</span> <span class="tracking-widest uppercase font-bold text-gray-700">Photo Gallery</span> <span>— ✧ —</span>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="relative rounded-2xl overflow-hidden group h-36 md:h-40 bg-slate-900 shadow-sm cursor-pointer border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-40 smooth-transition" alt="Gallery 1">
+                    <div class="absolute inset-0 flex flex-col justify-center items-center text-white p-2 text-center backdrop-blur-[2px] group-hover:backdrop-blur-0 smooth-transition">
+                        <p class="font-bold text-xs sm:text-sm">Cox's Bazar</p>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden group h-36 md:h-40 bg-slate-900 shadow-sm cursor-pointer border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-40 smooth-transition" alt="Gallery 2">
+                    <div class="absolute inset-0 flex flex-col justify-center items-center text-white p-2 text-center backdrop-blur-[2px] group-hover:backdrop-blur-0 smooth-transition">
+                        <p class="font-bold text-xs sm:text-sm">Sajek Valley</p>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden group h-36 md:h-40 bg-slate-900 shadow-sm cursor-pointer border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-40 smooth-transition" alt="Gallery 3">
+                    <div class="absolute inset-0 flex flex-col justify-center items-center text-white p-2 text-center backdrop-blur-[2px] group-hover:backdrop-blur-0 smooth-transition">
+                        <p class="font-bold text-xs sm:text-sm">City Adda</p>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden group h-36 md:h-40 bg-slate-900 shadow-sm cursor-pointer border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-40 smooth-transition" alt="Gallery 4">
+                    <div class="absolute inset-0 flex flex-col justify-center items-center text-white p-2 text-center backdrop-blur-[2px] group-hover:backdrop-blur-0 smooth-transition">
+                        <p class="font-bold text-xs sm:text-sm">River Side</p>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden group h-36 md:h-40 bg-slate-900 shadow-sm cursor-pointer border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-40 smooth-transition" alt="Gallery 5">
+                    <div class="absolute inset-0 flex flex-col justify-center items-center text-white p-2 text-center backdrop-blur-[2px] group-hover:backdrop-blur-0 smooth-transition">
+                        <p class="font-bold text-xs sm:text-sm">Farewell</p>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden group h-36 md:h-40 bg-blue-600/75 backdrop-blur-sm shadow-sm cursor-pointer hover:bg-blue-700/90 border border-blue-400/30 smooth-transition flex flex-col justify-center items-center text-white p-2 text-center">
+                    <p class="font-bold text-xs sm:text-sm">More Album</p>
+                    <p class="text-[9px] sm:text-[10px] text-blue-100 mt-0.5">Coming Soon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos" class="py-16 md:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-gray-400 text-sm flex items-center justify-center space-x-2">
+                    <span>— ✧ —</span> <span class="tracking-widest uppercase font-bold text-gray-700">Our Videos</span> <span>— ✧ —</span>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-md relative group smooth-transition border border-white/40 cursor-pointer">
+                    <div class="relative h-40 bg-black flex items-center justify-center overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover opacity-80 group-hover:scale-110 smooth-transition" alt="Thumb 1">
+                        <div class="absolute inset-0 flex items-center justify-center text-white text-3xl group-hover:text-blue-500 group-hover:scale-110 smooth-transition"><i class="fa-regular fa-circle-play"></i></div>
+                    </div>
+                    <div class="p-3">
+                        <h5 class="font-bold text-xs text-gray-800 truncate">Cox's Bazar Tour Vibe</h5>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-md relative group smooth-transition border border-white/40 cursor-pointer">
+                    <div class="relative h-40 bg-black flex items-center justify-center overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover opacity-80 group-hover:scale-110 smooth-transition" alt="Thumb 2">
+                        <div class="absolute inset-0 flex items-center justify-center text-white text-3xl group-hover:text-blue-500 group-hover:scale-110 smooth-transition"><i class="fa-regular fa-circle-play"></i></div>
+                    </div>
+                    <div class="p-3">
+                        <h5 class="font-bold text-xs text-gray-800 truncate">Sajek Valley Vlog</h5>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-md relative group smooth-transition border border-white/40 cursor-pointer">
+                    <div class="relative h-40 bg-black flex items-center justify-center overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover opacity-80 group-hover:scale-110 smooth-transition" alt="Thumb 3">
+                        <div class="absolute inset-0 flex items-center justify-center text-white text-3xl group-hover:text-blue-500 group-hover:scale-110 smooth-transition"><i class="fa-regular fa-circle-play"></i></div>
+                    </div>
+                    <div class="p-3">
+                        <h5 class="font-bold text-xs text-gray-800 truncate">Random Adda Chronicles</h5>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-md relative group smooth-transition border border-white/40 cursor-pointer">
+                    <div class="relative h-40 bg-black flex items-center justify-center overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover opacity-80 group-hover:scale-110 smooth-transition" alt="Thumb 4">
+                        <div class="absolute inset-0 flex items-center justify-center text-white text-3xl group-hover:text-blue-500 group-hover:scale-110 smooth-transition"><i class="fa-regular fa-circle-play"></i></div>
+                    </div>
+                    <div class="p-3">
+                        <h5 class="font-bold text-xs text-gray-800 truncate">Farewell Day Highlights</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="glass-card-dark text-gray-300 pt-16 pb-6 text-xs mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            <div data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center space-x-2 text-white mb-4">
+                    <div class="text-blue-400 text-2xl"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <span class="text-lg font-bold">Our <span class="text-blue-400">Friendship</span></span>
+                </div>
+                <p class="leading-relaxed mb-4 text-gray-300">Different personalities, one bond. Countless memories, a lifetime connection.</p>
+                <div class="flex space-x-4 text-base text-gray-400">
+                    <a href="#" class="hover:text-blue-400 smooth-transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-pink-400 smooth-transition"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold text-sm mb-4 tracking-wider uppercase">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white smooth-transition">Home</a></li>
+                    <li><a href="#story" class="hover:text-white smooth-transition">Our Story</a></li>
+                    <li><a href="#squad" class="hover:text-white smooth-transition">Squad</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col justify-start">
+                <h4 class="text-white font-semibold text-sm mb-4 tracking-wider uppercase">Made With</h4>
+                <div class="text-pink-500 text-3xl mb-2 animate-bounce"><i class="fa-solid fa-heart"></i></div>
+                <p class="text-gray-300">for memories that last forever and ever.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold text-sm mb-2 tracking-wider uppercase">Created By</h4>
+                <p class="font-cursive text-pink-400 text-2xl mb-2 animate-pulse">Emon</p>
+                <p class="leading-relaxed text-gray-300">I designed and developed this website with dynamic features to celebrate our friendship journey.</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-gray-400 gap-2 text-center sm:text-left">
+            <p>&copy; 2026 Our Friendship. All Rights Reserved.</p>
+            <p>Stay Connected. Stay Friends. <span class="text-pink-500">❤️</span></p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Initialize Animations
+        AOS.init({ once: true, duration: 800, easing: 'ease-in-out' });
+
+        // Initialize Slider
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: { delay: 3000, disableOnInteraction: false },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+            speed: 800
+        });
+
+        // Mobile Menu Trigger
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars-staggered';
+            } else {
+                icon.className = 'fa-solid fa-xmark';
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').className = 'fa-solid fa-bars-staggered';
+            });
+        });
+
+        // --- Smart Scroll Sticky Effect (JavaScript) ---
+        let lastScrollTop = 0;
+        const smartNav = document.getElementById('smart-nav');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // If scrolling down, hide the nav bar
+            if (scrollTop > lastScrollTop && scrollTop > 80) {
+                smartNav.classList.add('nav-hidden');
+                // Also close mobile menu if open when scrolling down
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').className = 'fa-solid fa-bars-staggered';
+            } else {
+                // If scrolling up, show the nav bar
+                smartNav.classList.remove('nav-hidden');
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // For Mobile or negative scrolling
+        });
+    </script>
+</body>
+</html>
